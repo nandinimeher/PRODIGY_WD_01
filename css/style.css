@@ -1,0 +1,1007 @@
+/* --- Core Reset & Variables --- */
+:root {
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Montserrat', sans-serif;
+  --color-gold: #9E905C; /* Elegant muted gold */
+  --color-dark: #111111;
+  --color-white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  overflow-x: hidden;
+}
+
+/* --- Header / Navigation --- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #fcfbfa; /* Off-white header matching the image */
+  padding: 20px 0 15px 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+/* When page scrolls, navbar updates style cleanly */
+.header.scrolled {
+  padding: 10px 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #000;
+  margin-bottom: 12px;
+}
+
+.nav-bar {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-item {
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: #333;
+  padding-bottom: 4px;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+/* Hover & Active Effects matching the image accent line */
+.nav-item:hover, 
+.nav-item.active {
+  color: var(--color-gold);
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-gold);
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+  width: 100%;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #000;
+  cursor: pointer;
+}
+
+/* --- APP VERTICAL TIMELINE SECTION SYSTEM --- */
+.journey-timeline-section {
+  width: 100%; /* Forces the section to stretch edge-to-edge */
+  background-color: #faf8f5; /* This will now fill the full width of the screen */
+  padding: 80px 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow: hidden;
+}
+
+/* New inner wrapper to keep content beautifully contained and centered */
+.timeline-header-wrapper,
+.timeline-container-body {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 4%;
+  box-sizing: border-box;
+}
+
+/* Header Text Alignments */
+.timeline-header-wrapper {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 70px;
+}
+
+.timeline-script-accent {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.3rem;
+  color: #e23e2a;
+  margin-bottom: 4px;
+}
+
+.timeline-main-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0 0 12px 0;
+}
+
+.timeline-main-title .red-highlight {
+  color: #e23e2a;
+}
+
+.timeline-underline-gradient {
+  width: 55px;
+  height: 4px;
+  background: linear-gradient(to right, #e23e2a, #ff7a00);
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.timeline-sub-intro {
+  font-size: 0.95rem;
+  color: #666666;
+  max-width: 600px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* --- THE TIMELINE HOUSING GRID --- */
+.timeline-container-body {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* The Central Vertical Center Spine Track Line */
+.timeline-vertical-spine {
+  position: absolute;
+  top: 15px;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background-color: #e23e2a; /* Red central timeline track matching the image */
+  z-index: 1;
+}
+
+/* Row Structures Split */
+.timeline-node-row {
+  display: grid;
+  grid-template-columns: 1fr 50px 1fr;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.timeline-empty-spacer {
+  width: 100%;
+}
+
+/* --- THE TEXT STORY CONTENT CARDS --- */
+.timeline-content-card {
+  padding: 10px 20px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Alignment Shifts */
+.left-align-node .timeline-content-card {
+  text-align: right;
+  padding-right: 35px;
+}
+
+.right-align-node .timeline-content-card {
+  text-align: left;
+  padding-left: 35px;
+}
+
+/* Card Elements */
+.node-year-label {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.45rem;
+  color: #e23e2a;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.node-story-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #222222;
+  margin: 0 0 10px 0;
+}
+
+.node-story-desc {
+  font-size: 0.92rem;
+  color: #777777;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* --- CENTRAL GLOWING TIMELINE INDICATOR DOTS --- */
+.timeline-indicator-dot {
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  border: 2px solid #e23e2a;
+  border-radius: 50%;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 1);
+}
+
+.inner-glowing-core {
+  width: 8px;
+  height: 8px;
+  background-color: #e23e2a;
+  border-radius: 50%;
+}
+
+/* --- RESPONSIVE MOBILE OVERRIDES --- */
+@media (max-width: 768px) {
+  .timeline-vertical-spine {
+    left: 20px;
+    transform: none;
+  }
+  
+  .timeline-node-row {
+    grid-template-columns: 40px 1fr;
+    gap: 15px;
+  }
+  
+  .timeline-empty-spacer {
+    display: none;
+  }
+  
+  .left-align-node .timeline-content-card,
+  .right-align-node .timeline-content-card {
+    text-align: left;
+    padding: 10px 0 20px 15px;
+  }
+  
+  .timeline-indicator-dot {
+    grid-column: 1;
+    justify-self: start;
+    margin-left: 10px;
+  }
+  
+  .left-align-node .timeline-content-card {
+    grid-column: 2;
+  }
+}
+/* --- Hero Section --- */
+.hero-section {
+
+.hero-video{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:0;
+}
+
+.hero-overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.55);
+    z-index:1;
+}
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  /* Use your salad image asset path here */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Align right to match the image layout */
+  padding-right: 8%;
+}
+
+.hero-container {
+  position:relative;
+  z-index:2;
+
+  max-width: 700px;
+  text-align: right;
+  margin-top: 80px; /* Offset for fixed header */
+}
+
+/* Badge Layout */
+.hero-badge {
+  display: inline-block;
+  border: 1px solid var(--color-gold);
+  padding: 6px 12px;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color:#ffffff;
+  text-shadow:0 2px 12px rgba(0,0,0,.9);
+  border:1px solid rgba(255,255,255,.6);
+  background:rgba(0,0,0,.35);
+  backdrop-filter:blur(4px);
+  margin-bottom: 25px;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 1.1;
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.highlight-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #b0a472; /* Slightly brighter gold for text */
+}
+
+/* Sidebar Scroll Marker */
+.sidebar-scroll {
+  position: absolute;
+  left: 40px;
+  bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.sidebar-scroll span {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  writing-mode: vertical-rl;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.quote-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-white);
+}
+
+/* --- Section: Gallery Moments --- */
+/* --- FOOD SHOWCASE TYPOGRAPHY SYSTEM --- */
+
+.showcase-header-wrapper {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  background-color: #faf8f5; /* Matches the soft cream canvas backdrop */
+}
+
+/* 1. Small top cursive text script style */
+.script-accent-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.6rem;
+  color: #e23e2a; /* Vibrant Red accent color */
+  margin-bottom: 12px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+/* 2. Main Title Text (Deep dark grey/black serif styling) */
+.bold-serif-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.2rem); /* Scales beautifully down on mobile viewports */
+  font-weight: 800; /* Extra bold weighting for striking appearance */
+  color: #1a1a1a; /* Soft clean charcoal black text color */
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  margin: 0 0 16px 0;
+}
+
+/* 3. The Highlight Word (Vibrant Bright Orange-Red) */
+.vibrant-red-highlight {
+  color: #e23e2a; /* Hex value for that precise crisp restaurant red */
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 800;
+}
+
+/* 4. The Decorative Underline Horizontal Rule Bar */
+.accent-underline-bar {
+  width: 55px;
+  height: 4px;
+  /* Soft two-tone orange to deep red line gradient overlay fill layout */
+  background: linear-gradient(to right, #e23e2a, #ff7a00); 
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+.gallery-masonry {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  background-color: #000;
+  padding: 4px;
+}
+
+.gallery-item {
+  height: 260px;
+  overflow: hidden;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(15%);
+  transition: filter 0.4s, transform 0.4s;
+}
+
+.gallery-item:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.04);
+}
+
+/* --- HOURS & INFO CORE CONTAINER --- */
+.hours-info-section {
+  width: 100%;
+  /* Forest green tone with a CSS-generated subtle repeating linear stripe layout */
+  background: linear-gradient(135deg, #1b4d3e, #143a2f),
+              repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 2px, transparent 2px, transparent 10px);
+  padding: 80px 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.hours-info-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 4%;
+  box-sizing: border-box;
+}
+
+/* Header Text Alignments */
+.hours-header-block {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.hours-script-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.3rem;
+  color: #eab308; /* Premium warm golden hue */
+  margin-bottom: 6px;
+}
+
+.hours-main-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 14px 0;
+}
+
+.hours-main-title .gold-text {
+  color: #eab308;
+}
+
+.hours-underline-dash {
+  width: 55px;
+  height: 4px;
+  background: linear-gradient(to right, #e23e2a, #eab308);
+  border-radius: 4px;
+}
+
+/* --- THE 3-COLUMN DISPLAY GRID --- */
+.hours-grid-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.2fr;
+  gap: 30px;
+  align-items: center;
+}
+
+/* --- GLASSMORPHISM PANEL CARDS (LEFT & RIGHT) --- */
+.glass-info-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 35px 30px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Left Card Timetable Row Rules */
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.92rem;
+}
+
+.time-row:last-child {
+  border-bottom: none;
+}
+
+.day-text {
+  color: #dddddd;
+  font-weight: 500;
+}
+
+.icon-space {
+  margin-right: 6px;
+  opacity: 0.8;
+}
+
+.time-text {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.green-dot {
+  color: #10b981; /* Lime operational green status dot */
+  margin-right: 4px;
+  font-size: 0.8rem;
+}
+
+.status-closed {
+  color: #f87171; /* Soft red text */
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Right Card Address Info Field Rules */
+.find-us-heading {
+  font-size: 1.2rem;
+  margin: 0 0 25px 0;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+}
+
+.contact-meta-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.92rem;
+}
+
+.contact-meta-item:last-child {
+  border-bottom: none;
+}
+
+.meta-label {
+  color: #bbbbbb;
+  font-weight: 500;
+}
+
+.meta-value {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* --- CENTER PIECE: GLOWING RED HERO CARD --- */
+.center-order-glowcard {
+  background: linear-gradient(135deg, #e23e2a, #c82d1b);
+  border-radius: 24px;
+  padding: 45px 30px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(226, 62, 42, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 105%; /* Pops slightly outward vertically */
+  box-sizing: border-box;
+}
+
+.delivery-truck-icon {
+  margin-bottom: 18px;
+  animation: floatTruck 3s ease-in-out infinite;
+}
+
+.order-card-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+}
+
+.order-card-subtitle {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 28px 0;
+  line-height: 1.5;
+}
+
+/* WHITE CTA PILL BUTTON WITH ACTIVE HOVER TRANSLATIONS */
+.order-now-pill-btn {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #ffffff;
+  color: #c82d1b;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 14px 36px;
+  border-radius: 30px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s;
+}
+
+.order-now-pill-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Micro-interaction animation for the truck icon */
+@keyframes floatTruck {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* --- RESPONSIVE MOBILE OPTIMIZATIONS --- */
+@media (max-width: 992px) {
+  .hours-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .center-order-glowcard {
+    height: auto;
+    order: -1; /* Puts the order button at the top on small displays */
+  }
+}
+
+/* --- FOOTER MAIN ENGINE --- */
+.app-main-footer {
+  width: 100%;
+  background-color: #1a1a1a;
+  color: #aaaaaa;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding-top: 80px;
+  border-top: 1px solid #252525;
+}
+
+.footer-links-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 4% 60px 4%;
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 0.8fr 1.1fr;
+  gap: 40px;
+  box-sizing: border-box;
+}
+
+/* Column 1: Brand details */
+.footer-brand-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 18px 0;
+}
+
+.footer-brand-logo .red-highlight,
+.copyright-txt .red-highlight {
+  color: #e23e2a;
+}
+
+.footer-brand-bio {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0 0 25px 0;
+  color: #999999;
+}
+
+/* Clickable Social Media Button Strip */
+.footer-social-strip {
+  display: flex;
+  gap: 10px;
+}
+
+.footer-social-strip .social-icon-btn {
+  width: 34px;
+  height: 34px;
+  background-color: #242424;
+  color: #999999;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.footer-social-strip .social-icon-btn:hover {
+  background-color: #e23e2a;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Columns 2 & 3: Lists & Section Headers */
+.footer-column-title {
+  font-size: 1.1rem;
+  color: #ffffff;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.footer-column-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 35px;
+  height: 2px;
+  background-color: #e23e2a;
+}
+
+.footer-links-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links-list li a {
+  text-decoration: none;
+  color: #999999;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+/* Custom Interactive Left Chevron Indicator on Hover */
+.footer-links-list li a::before {
+  content: '›';
+  color: #e23e2a;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-right: 8px;
+  transition: transform 0.2s;
+}
+
+.footer-links-list li a:hover {
+  color: #ffffff;
+  padding-left: 6px;
+}
+
+/* Column 4: Operational Meta Rows */
+.contact-meta-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.meta-row-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.meta-badge {
+  width: 30px;
+  height: 30px;
+  background-color: #242424;
+  color: #e23e2a;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.meta-text-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.85rem;
+}
+
+.meta-text-stack strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.meta-text-stack span {
+  color: #999999;
+  line-height: 1.4;
+}
+
+/* --- BOTTOM LEGAL COOP BAR --- */
+.footer-legal-bar {
+  width: 100%;
+  background-color: #141414;
+  border-top: 1px solid #222222;
+  padding: 24px 0;
+}
+
+.legal-bar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  font-size: 0.85rem;
+}
+
+.copyright-txt {
+  margin: 0;
+  color: #777777;
+}
+
+.brand-link {
+  color: #e23e2a;
+  text-decoration: none;
+}
+
+.legal-links-strip {
+  display: flex;
+  gap: 20px;
+}
+
+.legal-links-strip a {
+  text-decoration: none;
+  color: #777777;
+  transition: color 0.2s ease;
+}
+
+.legal-links-strip a:hover {
+  color: #ffffff;
+}
+
+/* --- RESPONSIVE LAYOUT RESPONSIVENESS --- */
+@media (max-width: 992px) {
+  .footer-links-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+@media (max-width: 550px) {
+  .footer-links-container {
+    grid-template-columns: 1fr;
+  }
+  .legal-bar-inner {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+/* --- Layout Responsiveness (Breakpoints) --- */
+@media (max-width: 1024px) {
+  .gallery-masonry {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 15px 25px;
+  }
+  
+  .brand-name {
+    margin-bottom: 0;
+    font-size: 1.6rem;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #fcfbfa;
+    padding: 20px;
+    gap: 20px;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+    text-align: center;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .section-split-header, .about-top-banner, .footer-top-row {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .footer-nav-directory {
+    align-items: flex-start;
+  }
+
+  .dual-image-grid {
+    flex-direction: column;
+  }
+
+  .grid-img-box {
+    height: 350px;
+  }
+
+  .gallery-masonry {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-section {
+    justify-content: center;
+    padding-right: 0;
+    padding: 0 20px;
+  }
+
+  .hero-container {
+    text-align: center;
+  }
+
+  .sidebar-scroll {
+    display: none; /* Hide decorative elements on mobile viewports */
+  }
+
+.footer-bottom-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+

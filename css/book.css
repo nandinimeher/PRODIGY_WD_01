@@ -1,0 +1,275 @@
+/* ===========================
+   THE SPICE ROUTE - BOOK.CSS
+   Cleaned & Optimized
+   =========================== */
+
+:root{
+  --font-serif:'Cormorant Garamond',serif;
+  --font-sans:'Plus Jakarta Sans',sans-serif;
+  --color-gold:#9E905C;
+  --color-bg:#eae8e4;
+  --color-dark:#1f1f1f;
+  --color-accent:#e23e2a;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:#faf8f5;
+  font-family:var(--font-sans);
+  color:#222;
+}
+
+.header{
+  position:fixed;
+  top:0;left:0;width:100%;
+  background:var(--color-bg);
+  padding:24px 0 16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  z-index:1000;
+  border-bottom:1px solid rgba(0,0,0,.05);
+}
+
+.brand-name{
+  font-family:var(--font-serif);
+  font-size:2.3rem;
+  font-weight:700;
+  letter-spacing:4px;
+  margin-bottom:10px;
+}
+
+.nav-bar{
+    width:100%;
+    display:flex;
+    justify-content:center;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:36px;
+}
+
+.nav-item{
+  text-decoration:none;
+  color:#333;
+  font-size:.75rem;
+  font-weight:600;
+  letter-spacing:2px;
+}
+
+.nav-item.active{
+  color:var(--color-gold);
+  border-bottom:1px solid var(--color-gold);
+}
+
+.menu-toggle{display:none}
+
+.booking-page-section{
+  max-width:1240px;
+  margin:140px auto 70px;
+  padding:0 4%;
+}
+
+.booking-header-wrapper{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.booking-script-accent{
+  color:var(--color-accent);
+  font-size:1.2rem;
+}
+
+.booking-main-title{
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem;
+  margin:10px 0;
+}
+
+.red-highlight{color:var(--color-accent)}
+
+.booking-underline-gradient{
+  width:60px;height:4px;
+  margin:15px auto 20px;
+  border-radius:5px;
+  background:linear-gradient(to right,#e23e2a,#ff7a00);
+}
+
+.booking-sub-intro{
+  max-width:620px;
+  margin:auto;
+  color:#666;
+  line-height:1.6;
+}
+
+.booking-split-workspace{
+  display:flex;
+  gap:35px;
+  align-items:stretch;
+  margin-top:45px;
+}
+
+.info-sidebar-darkcard{
+  flex:0 0 34%;
+  background:#1f1f1f;
+  color:#fff;
+  border-radius:20px;
+  padding:40px 30px;
+}
+
+.interactive-booking-formcard{
+  flex:1;
+  background:#fff;
+  border-radius:20px;
+  padding:40px;
+  border:1px solid #eee;
+  box-shadow:0 10px 30px rgba(0,0,0,.04);
+}
+
+.sidebar-heading{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;
+  margin-bottom:8px;
+}
+
+.sidebar-subtext{
+  color:#aaa;
+  margin-bottom:35px;
+  line-height:1.5;
+}
+
+.booking-detail-row{
+  display:flex;
+  gap:16px;
+  margin-bottom:26px;
+}
+
+.icon-square-badge{
+  width:38px;
+  height:38px;
+  background:rgba(226,62,42,.15);
+  color:var(--color-accent);
+  border-radius:8px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-shrink:0;
+}
+
+.icon-square-badge i{font-size:18px}
+
+.row-label{
+  display:block;
+  font-size:.72rem;
+  color:#aaa;
+  font-weight:700;
+}
+
+.row-value{
+  color:#fff;
+  line-height:1.5;
+  margin-top:3px;
+}
+
+.form-grid-layout{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+
+.full-width-span{grid-column:1/-1}
+
+.input-field-group{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.input-field-group label{
+  font-size:.85rem;
+  font-weight:700;
+}
+
+.input-field-group input,
+.input-field-group select,
+.input-field-group textarea{
+  width:100%;
+  padding:14px 16px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font:inherit;
+}
+
+.input-field-group textarea{
+  resize:vertical;
+}
+
+.booking-submit-cta-btn{
+  width:100%;
+  margin-top:30px;
+  border:none;
+  border-radius:30px;
+  padding:16px;
+  background:var(--color-accent);
+  color:#fff;
+  font-weight:700;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.booking-submit-cta-btn:hover{
+  transform:translateY(-2px);
+}
+
+.footer{
+  background:rgba(0,0,0,.04);
+  padding:30px 6%;
+  border-top:1px solid rgba(0,0,0,.05);
+}
+
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  color:#555;
+  font-size:.75rem;
+}
+
+@media(max-width:900px){
+
+  .booking-split-workspace{
+    flex-direction:column;
+  }
+
+  .info-sidebar-darkcard,
+  .interactive-booking-formcard{
+    width:100%;
+    flex:none;
+  }
+
+  .form-grid-layout{
+    grid-template-columns:1fr;
+  }
+
+  .full-width-span{
+    grid-column:auto;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:18px;
+  }
+
+  .footer-inner{
+    flex-direction:column;
+    gap:10px;
+    text-align:center;
+  }
+}

@@ -1,0 +1,411 @@
+/* --- Styling Tokens --- */
+:root {
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Montserrat', sans-serif;
+  --color-gold: #9E905C;
+  --color-canvas-bg: #eae8e4;
+  --color-deep-text: #111111;
+}
+
+/* --- Fixed Header Fixes --- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--color-canvas-bg);
+  padding: 24px 0 16px 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #000;
+  margin-bottom: 10px;
+}
+
+.nav-bar { width: 100%; display: flex; justify-content: center; }
+.nav-links { display: flex; list-style: none; gap: 36px; }
+.nav-item {
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #333;
+}
+
+/* Nav Item Active Styling State */
+.nav-item.active {
+  color: var(--color-gold);
+  border-bottom: 1px solid var(--color-gold);
+  padding-bottom: 2px;
+}
+.menu-toggle { display: none; }
+
+.story-display-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  /* Pushes the section down aggressively from the fixed navbar */
+  margin-top: 140px !important; 
+  padding: 20px 4% 60px 4%;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   STORY SECTION COMPONENT LAYOUT
+   ========================================================================== */
+
+.story-display-section {
+  width: 100%;
+  background-color: #ffffff; /* Crisp canvas background color */
+  padding: 100px 6%;
+  box-sizing: border-box;
+}
+
+.story-inner-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr; /* Symmetrical column landscape format split */
+  gap: 70px;
+  align-items: center;
+}
+
+/* --- LEFT SIDE: COMPOSITE GRAPHIC ELEMENTS --- */
+.story-visual-block {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.main-story-img {
+  width: 88%;
+  height: 480px;
+  object-fit: cover;
+  border-radius: 18px; /* Clean rounded frames from structural design */
+  display: block;
+}
+
+/* Floating Top-Left "12+ Years" Red Card */
+.floating-experience-badge {
+  position: absolute;
+  top: 40px;
+  left: -20px;
+  background-color: #e23e2a; /* Deep pop red branding fill */
+  color: #ffffff;
+  padding: 22px 18px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 12px 24px rgba(226, 62, 42, 0.25);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-huge-number {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.badge-sub-text {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  margin-top: 4px;
+  line-height: 1.2;
+}
+
+/* Overlapping Miniature Image Frame Lower Right */
+.overlapping-mini-frame {
+  position: absolute;
+  bottom: -25px;
+  right: 20px;
+  width: 200px;
+  height: 200px;
+  background-color: #ffffff;
+  padding: 8px;
+  border-radius: 16px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+}
+
+.mini-story-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* --- RIGHT SIDE: TYPOGRAPHY FLOW --- */
+.story-textual-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.story-script-subtitle {
+  font-family: 'Pacifico', 'Georgia', cursive; /* Elegant cursive script call out text string */
+  color: #e23e2a;
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+}
+
+.story-main-heading {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 800;
+  color: #111111;
+  line-height: 1.2;
+  margin: 0 0 14px 0;
+}
+
+.highlight-red-text {
+  color: #e23e2a;
+}
+
+.heading-decorative-line {
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(to right, #e23e2a, #f39c12); /* Subtle orange/red line gradient split */
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+
+.story-description-p {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #666666;
+  margin: 0 0 35px 0;
+}
+
+/* --- FEATURE BADGE LIST BLOCKS --- */
+.features-list-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-bottom: 40px;
+}
+
+.feature-stream-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.feature-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Exact Palette Matching for Badge Framework Backgrounds */
+.pink-bg { background-color: #fbeee8; color: #e23e2a; }
+.gold-bg { background-color: #fdf6e6; color: #d4af37; }
+.green-bg { background-color: #edf7f2; color: #2ecc71; }
+
+.feature-stream-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.feature-row-title {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111111;
+  margin: 0;
+}
+
+.feature-row-desc {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.85rem;
+  color: #777777;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* --- CTA ACTION BUTTON PILL --- */
+.story-cta-button {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  background-color: #ce2816; /* Clean rich solid red button core */
+  color: #ffffff;
+  text-decoration: none;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 30px; /* Fully rounded pill button */
+  box-shadow: 0 8px 20px rgba(206, 40, 22, 0.2);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.story-cta-button:hover {
+  opacity: 0.93;
+  transform: translateY(-1px);
+}
+
+/* --- CHEFS SECTION ENGINE --- */
+.chefs-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 80px 4%;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #ffffff;
+}
+
+/* Header Text Alignments */
+.chefs-title-wrapper {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.chefs-script-accent {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.3rem;
+  color: #e23e2a;
+  margin-bottom: 6px;
+}
+
+.chefs-main-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0 0 14px 0;
+}
+
+.chefs-main-title .red-highlight {
+  color: #e23e2a;
+}
+
+.chefs-underline-gradient {
+  width: 55px;
+  height: 4px;
+  background: linear-gradient(to right, #e23e2a, #ff7a00);
+  border-radius: 4px;
+}
+
+/* --- CHEFS GRID CONFIGURATION --- */
+.chefs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+/* Responsive breakpoint for medium/small screens */
+@media (max-width: 1024px) {
+  .chefs-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 580px) {
+  .chefs-grid { grid-template-columns: 1fr; }
+}
+
+/* Chef Individual Cards */
+.chef-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.03);
+  border: 1px solid #f7f7f7;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.chef-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.07);
+}
+
+.chef-image-wrapper {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.chef-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.chef-card:hover .chef-image-wrapper img {
+  transform: scale(1.04);
+}
+
+/* Details Panel Inside Card Footer */
+.chef-info-content {
+  padding: 24px 15px;
+}
+
+.chef-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #222222;
+  margin: 0 0 4px 0;
+}
+
+.chef-role {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #e23e2a;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.chef-experience {
+  font-size: 0.85rem;
+  color: #aaaaaa;
+  margin: 0;
+}
+/* --- Minimal Clean Footer Section --- */
+.footer {
+  background-color: rgba(0, 0, 0, 0.04);
+  padding: 30px 6%;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #555;
+}
+
+/* --- BREAKPOINT VIEWPAD RESPONSIVENESS --- */
+@media (max-width: 992px) {
+  .story-inner-container {
+    grid-template-columns: 1fr; /* Drops layouts into single stream row stacks */
+    gap: 50px;
+  }
+  .main-story-img {
+    width: 100%;
+    height: 380px;
+  }
+  .overlapping-mini-frame {
+    display: none; /* Keeps layout clean on smaller viewports */
+  }
+}

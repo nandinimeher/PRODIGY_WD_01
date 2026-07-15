@@ -1,0 +1,170 @@
+<html>
+    <head>
+    <title>Book A Table</title>
+
+    <link rel="stylesheet" href="css/book.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand-name">THE SPICE ROUTE</div>
+    <nav class="nav-bar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-item">HOME</a></li>
+        <li><a href="menu.html" class="nav-item">MENU</a></li>
+        <li><a href="about.html" class="nav-item ">ABOUT</a></li>
+        <li><a href="contact.html" class="nav-item">CONTACT</a></li>
+        <li><a href="book.html" class="nav-item">BOOK A TABLE</a></li>
+      </ul>
+    </nav>
+  </header>
+  <section class="booking-page-section">
+  
+  <!-- Central Header Block -->
+  <div class="booking-header-wrapper">
+    <span class="booking-script-accent">Book a Table</span>
+    <h1 class="booking-main-title">Make a <span class="red-highlight">Reservation</span></h1>
+    <div class="booking-underline-gradient"></div>
+    <p class="booking-sub-intro">Reserve your table for a memorable dining experience. We recommend booking 24 hours in advance for weekend evenings.</p>
+  </div>
+
+  <!-- Split Two-Column Workspace Container -->
+  <div class="booking-split-workspace">
+    
+    <!-- LEFT PANEL: DARK INFO CARD -->
+    <div class="info-sidebar-darkcard">
+      <h2 class="sidebar-heading">Contact Info</h2>
+      <p class="sidebar-subtext">We're happy to help you plan the perfect dining experience.</p>
+      
+      <!-- Info Row: Opening Hours -->
+      <div class="booking-detail-row">
+        <div class="icon-square-badge">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="row-text-stack">
+          <span class="row-label">OPENING HOURS</span>
+          <span class="row-value">Wed - Sun, 9 AM - 11 PM</span>
+        </div>
+      </div>
+
+      <!-- Info Row: Call for Booking -->
+      <div class="booking-detail-row">
+        <div class="icon-square-badge">
+            <i class="fas fa-phone"></i>
+        </div>
+        <div class="row-text-stack">
+          <span class="row-label">CALL FOR BOOKING</span>
+          <span class="row-value">+91 6370835822</span>
+        </div>
+      </div>
+
+      <!-- Info Row: Group Dining -->
+      <div class="booking-detail-row">
+        <div class="icon-square-badge">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="row-text-stack">
+          <span class="row-label">GROUP DINING</span>
+          <span class="row-value">Special menus for 10+ guests</span>
+        </div>
+      </div>
+
+      <!-- Info Row: Location -->
+      <div class="booking-detail-row">
+        <div class="icon-square-badge">
+         <i class="fas fa-location-dot"></i>
+        </div>
+        <div class="row-text-stack">
+          <span class="row-label">LOCATION</span>
+          <span class="row-value">Raurkela, Odisha, India</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: INTERACTIVE RESERVATION FORM -->
+    <form class="interactive-booking-formcard" action="#" method="POST">
+      <div class="form-grid-layout">
+        
+        <!-- Input: Full Name -->
+        <div class="input-field-group">
+          <label>Full Name *</label>
+          <input type="text" placeholder="Name" required>
+        </div>
+
+        <!-- Input: Phone Number -->
+        <div class="input-field-group">
+          <label>Phone Number *</label>
+          <input type="tel" placeholder="xxxxx-xxxxx" required>
+        </div>
+
+        <!-- Input: Email Address -->
+        <div class="input-field-group">
+          <label>Email Address *</label>
+          <input type="email" placeholder="you@email.com" required>
+        </div>
+
+        <!-- Input: Number of Guests Selection -->
+        <div class="input-field-group">
+          <label>Number of Guests *</label>
+          <select required>
+            <option value="1">1 Person</option>
+            <option value="2">2 People</option>
+            <option value="3">3 People</option>
+            <option value="4">4 People</option>
+            <option value="5">5+ People</option>
+          </select>
+        </div>
+
+        <!-- Input: Date picker -->
+        <div class="input-field-group">
+          <label>Date *</label>
+          <input type="date" required>
+        </div>
+
+        <!-- Input: Time dropdown choice -->
+        <div class="input-field-group">
+          <label>Time *</label>
+          <select required>
+            <option value="09:00 AM">09:00 AM</option>
+            <option value="12:00 PM">12:00 PM</option>
+            <option value="03:00 PM">03:00 PM</option>
+            <option value="06:00 PM">06:00 PM</option>
+            <option value="08:00 PM">08:00 PM</option>
+            <option value="09:00 PM">09:00 PM</option>
+          </select>
+        </div>
+
+        <!-- Input: Special Requests Box -->
+        <div class="input-field-group full-width-span">
+          <label>Special Requests</label>
+          <textarea rows="4" placeholder="Allergies, dietary needs, special occasions..."></textarea>
+        </div>
+
+      </div>
+
+      <!-- Action Submission Button -->
+      <button type="submit" class="booking-submit-cta-btn">
+        <i class="fas fa-calendar-check"></i>
+        Confirm Reservation
+      </button>
+    </form>
+
+  </div>
+</section>
+<footer class="footer">
+    <div class="footer-inner">
+      <p>© 2026 by The Spice Route. All rights reserved.</p>
+      <p>Developed by Nandini Meher • Distributed by Me</p>
+    </div>
+  </footer>
+</body>
+</html>

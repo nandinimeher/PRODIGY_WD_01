@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Delicious Menu - The Spice Route</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=Pacifico&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="brand-name">THE SPICE ROUTE</div>
+    <nav class="nav-bar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">&#9776;</button>
+     <ul class="nav-links" id="navLinks">
+  <li><a href="index.html" class="nav-item">HOME</a></li>
+  <li><a href="menu.html" class="nav-item active">MENU</a></li>
+  <li><a href="about.html"class="nav-item">ABOUT</a></li>
+  <li><a href="contact.html" class="nav-item">CONTACT</a></li>
+  <li><a href="book.html" class="nav-item">BOOK A TABLE</a></li>
+</ul>
+    </nav>
+  </header>
+
+  
+
+  <section class="grid-menu-section">
+    
+    <div class="menu-title-wrapper">
+      <span class="menu-script-accent">What's Cooking</span>
+      <h1 class="menu-main-title">Our Delicious <span class="red-highlight">Menu</span></h1>
+      <div class="menu-underline-gradient"></div>
+    </div>
+
+    <div class="filter-pills-row">
+
+    <button class="filter-pill active" data-category="all">All</button>
+
+    <button class="filter-pill" data-category="breads">Breads</button>
+
+    <button class="filter-pill" data-category="veg-starters">Veg Starters</button>
+
+    <button class="filter-pill" data-category="nonveg-starters">Non-Veg Starters</button>
+
+    <button class="filter-pill" data-category="biryani">Biryani</button>
+
+    <button class="filter-pill" data-category="rice">Rice</button>
+
+    <button class="filter-pill" data-category="veg-main-course">Veg Main Course</button>
+
+    <button class="filter-pill" data-category="fast-food">Fast Food</button>
+
+    <button class="filter-pill" data-category="beverages">Beverages</button>
+
+    <button class="filter-pill" data-category="desserts">Desserts</button>
+
+</div>
+      
+    <div class="food-items-grid" id="menuContainer">
+
+    </div>
+
+  </section>
+
+  <div class="menu-modal-blur-overlay" id="foodDetailModal">
+    <div class="menu-popup-card-window">
+      <button class="popup-dismiss-circle" id="closeFoodModal">&times;</button>
+      
+      <div class="popup-visual-pane">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800" alt="Classic Smash Burger">
+      </div>
+      
+      <div class="popup-specs-pane">
+        <span class="popup-badge-category">BURGERS</span>
+        <h2 class="popup-main-title">Classic Smash Burger</h2>
+        
+        <div class="popup-ratings-line">
+          <span class="stars-gold-fill">★★★★★</span>
+          <span class="reviews-grey-txt">4.9 (128 reviews)</span>
+        </div>
+        
+        <p class="popup-recipe-description">
+          Double smashed patty, cheddar cheese, caramelized onions, house pickles and our legendary special sauce. Made fresh to order on a toasted brioche bun.
+        </p>
+        
+        <div class="popup-pricing-tier">
+          <span class="tier-current-price">$14.99</span>
+          <span class="tier-old-price">$18.99</span>
+        </div>
+        
+        <div class="popup-metrics-row">
+          <div class="metric-card-box"><span class="box-primary-val">620 kcal</span><span class="box-sub-lbl">Calories</span></div>
+          <div class="metric-card-box"><span class="box-primary-val">12 min</span><span class="box-sub-lbl">Prep Time</span></div>
+          <div class="metric-card-box"><span class="box-primary-val">4.9/5</span><span class="box-sub-lbl">Rating</span></div>
+        </div>
+        
+        <div class="popup-stepper-control-row">
+          <div class="stepper-framework-border">
+            <button class="step-action-trigger" id="popupMinusBtn">-</button>
+            <span class="step-numeric-output" id="popupQtyNumber">1</span>
+            <button class="step-action-trigger" id="popupPlusBtn">+</button>
+          </div>
+          <span class="stepper-unit-lbl">portion</span>
+        </div>
+        
+        <div class="popup-tags-flex-wrap">
+          <span class="pill-tag-item">Spicy</span>
+          <span class="pill-tag-item">Bestseller</span>
+          <span class="pill-tag-item">Beef</span>
+        </div>
+        
+        <button class="popup-primary-cta-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/menu.js"></script>
+</body>
+</html>
